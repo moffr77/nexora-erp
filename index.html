@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b1a">
+<title>Nexora — نظام إدارة الشركات بالذكاء الاصطناعي</title>
+<meta name="description" content="إدارة العملاء والمبيعات، تقارير مالية تلقائية، تحليل أداء الموظفين، ومساعد ذكي بيقرا بيانات شركتك ويرد بالأرقام.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b1a;--bg2:#0d1428;--line:rgba(255,255,255,.09);--ink:#eef2fb;--muted:#8f9cb8;--bl:#4f7cff;--cy:#22d3ee;--gd:#d9b26a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-serif;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+.glow{position:fixed;filter:blur(90px);pointer-events:none;z-index:0}
+.g1{width:440px;height:440px;background:#2b4fd6;opacity:.4;top:-180px;right:-140px}
+.g2{width:340px;height:340px;background:#22d3ee;opacity:.18;bottom:-170px;left:-130px}
+header{position:sticky;top:0;z-index:20;background:rgba(7,11,26,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.row{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px}
+.mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(140deg,#4f7cff,#22d3ee);display:grid;place-items:center;color:#050a18;font-weight:900}
+nav{display:none;gap:24px;font-size:14px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;font-family:inherit;font-weight:800;font-size:15px;border-radius:14px;padding:13px 22px}
+.btn.pri{background:linear-gradient(135deg,#4f7cff,#22d3ee);color:#050a18;box-shadow:0 12px 30px -14px #4f7cff}
+.btn.ghost{background:rgba(255,255,255,.06);color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:10px 16px;font-size:13.5px;border-radius:12px}
+.hero{position:relative;z-index:1;padding:46px 0 0;text-align:center}
+.pill{display:inline-block;font-size:12px;font-weight:800;color:#a9c0ff;background:rgba(79,124,255,.14);border:1px solid rgba(79,124,255,.35);padding:7px 14px;border-radius:999px}
+h1{font-size:clamp(29px,8vw,52px);line-height:1.22;letter-spacing:-1px;font-weight:900;margin:18px 0 0}
+h1 em{font-style:normal;background:linear-gradient(120deg,#8fb0ff,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:15.5px;max-width:580px;margin:16px auto 0}
+.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.mock{margin:38px auto 0;max-width:340px;border-radius:26px;background:linear-gradient(180deg,#131c38,#0a1128);border:1px solid rgba(255,255,255,.1);padding:12px;box-shadow:0 40px 90px -40px #000}
+.mtop{display:flex;justify-content:space-between;font-size:10px;color:#8d9ab8;margin-bottom:10px}
+.k2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kc{background:#111a33;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:10px}
+.kc b{display:block;font-size:14px;font-weight:900;color:#8fb0ff}
+.kc span{font-size:9px;color:#8d9ab8}
+.chart{display:flex;align-items:flex-end;gap:5px;height:70px;margin-top:9px;background:#111a33;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:9px 8px}
+.bar{flex:1;background:linear-gradient(180deg,#4f7cff,#2b4fd6);border-radius:4px 4px 2px 2px}
+.msg{background:#111a33;border:1px solid rgba(79,124,255,.3);border-radius:12px;padding:9px 11px;font-size:10px;color:#c2cdea;margin-top:8px;line-height:1.6}
+section{padding:54px 0;position:relative;z-index:1}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--bl)}
+h2{font-size:clamp(23px,6vw,34px);font-weight:900;letter-spacing:-.5px;margin:10px 0 8px}
+.lead{color:var(--muted);font-size:14.5px;max-width:560px}
+.grid{display:grid;gap:12px;margin-top:26px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:20px;padding:18px}
+.card i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;font-style:normal;font-size:19px;background:rgba(79,124,255,.16);border:1px solid rgba(79,124,255,.3);margin-bottom:12px}
+.card h3{font-size:16px;margin-bottom:6px;font-weight:800}
+.card p{font-size:13.5px;color:var(--muted)}
+.qs{margin-top:26px;display:grid;gap:9px}
+.q{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:13px 15px;font-size:13.5px}
+.q b{color:#a9c0ff}
+.cta{margin:10px auto 60px;max-width:1080px;padding:0 20px;position:relative;z-index:1}
+.cta-in{border-radius:26px;padding:34px 24px;text-align:center;background:radial-gradient(120% 120% at 100% 0%,rgba(79,124,255,.32),transparent 55%),radial-gradient(100% 100% at 0% 100%,rgba(34,211,238,.18),transparent 55%),#0e1730;border:1px solid rgba(255,255,255,.1)}
+.cta-in p{color:var(--muted);font-size:14px;margin:8px auto 20px;max-width:460px}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:#6b7899;font-size:12.5px;position:relative;z-index:1}
+footer .row{height:auto;gap:12px;flex-wrap:wrap}
+@media(min-width:760px){nav{display:flex}.grid{grid-template-columns:1fr 1fr}.hero{padding-top:64px}}
+@media(min-width:980px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="glow g1"></div><div class="glow g2"></div>
+<header><div class="w row">
+  <div class="brand"><div class="mark">N</div>Nexora</div>
+  <nav><a href="#feat">المميزات</a><a href="#ai">المساعد</a><a href="app.html">النظام</a></nav>
+  <a class="btn pri sm" href="app.html">افتح النظام</a>
+</div></header>
+
+<div class="w hero">
+  <span class="pill">📊 نظام إدارة شركات — عربي بالكامل</span>
+  <h1>شركتك كلها<br><em>في شاشة واحدة</em></h1>
+  <p class="sub">عملاء ومبيعات، فواتير ومستحقات، تقارير مالية بتتحسب لوحدها، وتحليل أداء لكل موظف — ومساعد بيرد عليك بأرقام شركتك الحقيقية.</p>
+  <div class="acts">
+    <a class="btn pri" href="app.html">جرّب النظام</a>
+    <a class="btn ghost" href="app.html#ai">اسأل المساعد</a>
+  </div>
+  <div class="mock">
+    <div class="mtop"><span>شركة النخبة للتجارة</span><span>Nexora</span></div>
+    <div class="k2">
+      <div class="kc"><b>٨٤٬٦٠٠ ج</b><span>إيراد الشهر</span></div>
+      <div class="kc"><b>٥٢٬٣٠٠ ج</b><span>صافي الربح</span></div>
+      <div class="kc"><b>١٤٬٢٠٠ ج</b><span>مستحقات</span></div>
+      <div class="kc"><b>٤</b><span>فريق العمل</span></div>
+    </div>
+    <div class="chart">
+      <div class="bar" style="height:42%"></div><div class="bar" style="height:58%"></div><div class="bar" style="height:50%"></div>
+      <div class="bar" style="height:72%"></div><div class="bar" style="height:64%"></div><div class="bar" style="height:92%"></div>
+    </div>
+    <div class="msg">🤖 <b>مساعد Nexora:</b> مصروفات الشهر ٣٢٬٤٠٠ ج، أكبر بند هو الرواتب (٦٤٪). الإيراد كبر ١٨٪ عن الشهر اللي فات.</div>
+  </div>
+</div>
+
+<section id="feat"><div class="w">
+  <div class="eyebrow">المميزات</div>
+  <h2>أربع حاجات بتدير الشركة</h2>
+  <p class="lead">مش جداول فاضية — بيانات حقيقية، وحسابات بتتحدّث مع كل فاتورة.</p>
+  <div class="grid">
+    <div class="card"><i>👥</i><h3>عملاء ومبيعات</h3><p>ملف لكل عميل: إجمالي تعامله، اللي عليه، وفواتيره في مكان واحد.</p></div>
+    <div class="card"><i>🧾</i><h3>فواتير ومستحقات</h3><p>اعمل فاتورة في ثواني، وتابع حالتها: مدفوعة، مستحقة، متأخرة.</p></div>
+    <div class="card"><i>📈</i><h3>تقارير مالية تلقائية</h3><p>أرباح وخسائر، مصروفات حسب البند، وقراءة مكتوبة للأرقام بدون ما تحسب حاجة.</p></div>
+    <div class="card"><i>🧑‍💼</i><h3>أداء الموظفين</h3><p>تقييم لكل موظف من التارجت والحضور والصفقات، مع ملاحظة واضحة لكل واحد.</p></div>
+  </div>
+</div></section>
+
+<section id="ai" style="padding-top:0"><div class="w">
+  <div class="eyebrow">المساعد الذكي</div>
+  <h2>اسأل شركتك… وهي ترد</h2>
+  <p class="lead">المساعد بيقرا الفواتير والمصروفات والفريق اللي عندك، ويرد بالأرقام مش بالكلام العام.</p>
+  <div class="qs">
+    <div class="q"><b>«إيه مبيعات الشهر؟»</b> — الإيراد وعدد الفواتير والنمو عن الشهر اللي فات.</div>
+    <div class="q"><b>«مين أفضل موظف؟»</b> — الترتيب بالتقييم ومقارنة بالتارجت.</div>
+    <div class="q"><b>«كام المستحقات؟»</b> — إجمالي اللي لسه ما دخلش، والفواتير المتأخرة.</div>
+    <div class="q"><b>«إيه نصيحتك؟»</b> — خطة قصيرة مبنية على أرقام الشهر.</div>
+  </div>
+</div></section>
+
+<div class="cta"><div class="cta-in">
+  <h2>افتح نظام Nexora دلوقتي</h2>
+  <p>بيانات تجريبية جاهزة، وتقدر تضيف عملاء وفواتير — وكل حاجة بتتحفظ على جهازك.</p>
+  <a class="btn pri" href="app.html">ادخل على النظام ➜</a>
+</div></div>
+
+<footer><div class="w row">
+  <div>Nexora — نظام إدارة شركات بالذكاء الاصطناعي</div>
+  <div>محمد عبده · <a href="https://moffr77.github.io/portfolio/">المعرض</a></div>
+</div></footer>
+</body>
+</html>
