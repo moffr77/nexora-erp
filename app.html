@@ -148,7 +148,7 @@ h2{font-size:16px;font-weight:900;margin:0 0 10px}
 <div class="toast" id="toast"></div>
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const KEY='nexora.erp.v1', DAY=86400000, MONTH=30*DAY;
+const KEY='nexora.erp.v2', DAY=86400000, MONTH=30*DAY;
 const money=n=>Math.round(n).toLocaleString('ar-EG')+' ج';
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2000);}
 let rnd=(function(){let s=42;return()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648;};})();
@@ -180,20 +180,21 @@ function seed(){
   const clients=CLIENTS.map((c,i)=>({id:'c'+(i+1),name:c[0],phone:c[1],city:c[2]}));
   const invoices=[];
   for(let m=5;m>=0;m--){
-    const n=3+Math.floor(rnd()*3);
+    const n=6+Math.floor(rnd()*4);
     for(let k=0;k<n;k++){
-      const svc=SERVICES[Math.floor(rnd()*SERVICES.length)];
-      const qty=1+Math.floor(rnd()*3);
+      const nl=1+Math.floor(rnd()*3), items=[];
+      for(let z=0;z<nl;z++){ const svc=SERVICES[Math.floor(rnd()*SERVICES.length)];
+        items.push({d:svc[0], q:1+Math.floor(rnd()*2), p:svc[1], c:svc[2]}); }
       const ts=Date.now()-m*MONTH+Math.floor(rnd()*20)*DAY;
       const status = m===0 ? (rnd()>0.45?'مدفوعة':'مستحقة') : (rnd()>0.88?'متأخرة':(rnd()>0.15?'مدفوعة':'مستحقة'));
       invoices.push({id:'INV-'+(1000+invoices.length), cid:'c'+(1+Math.floor(rnd()*clients.length)),
-        ts, status, items:[{d:svc[0],q:qty,p:svc[1],c:svc[2]}]});
+        ts, status, items});
     }
   }
   const expenses=[];
   for(let m=5;m>=0;m--){
     EXP_CATS.forEach((cat,i)=>{
-      const base={'إيجار':9000,'رواتب':38000,'تسويق':6000,'مواصلات':2500,'برامج':3000,'كهرباء ومياه':1800}[cat];
+      const base={'إيجار':6000,'رواتب':24000,'تسويق':4000,'مواصلات':1500,'برامج':2000,'كهرباء ومياه':1200}[cat];
       expenses.push({id:'e'+expenses.length, cat, ts:Date.now()-m*MONTH+Math.floor(rnd()*10)*DAY, amount:Math.round(base*(0.85+rnd()*0.35))});
     });
   }
