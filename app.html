@@ -218,7 +218,7 @@ const clientRevenue=id=>S.invoices.filter(iv=>iv.cid===id).reduce((a,iv)=>a+invT
 
 /* ====== الرئيسية ====== */
 function renderHome(){
-  const rev=monthRev(0), exp=monthExp(0), profit=rev-exp, rec=receivable();
+  const rev=monthRev(0), exp=monthExp(0), cost=monthCost(0), profit=rev-cost-exp, rec=receivable();
   const prev=monthRev(1), growth=prev?Math.round(((rev-prev)/prev)*100):0;
   $('#kpis').innerHTML=[
     ['blue','💰','إيراد الشهر', money(rev)],
@@ -351,7 +351,7 @@ function renderRep(){
     ['الإيراد', money(rev), ''],
     ['تكلفة الخدمات', '− '+money(cost), ''],
     ['مصروفات تشغيل', '− '+money(exp), ''],
-    ['صافي الربح', money(profit), 'margin '+margin+'٪']
+    ['صافي الربح', money(profit), 'هامش '+margin+'٪']
   ].map(([l,v,m])=>`<div class="rowi"><div class="g"><b>${l}</b>${m?`<span>${m}</span>`:''}</div><b style="font-size:13px;color:${l==='صافي الربح'?(profit>0?'#6ee7b7':'#fca5a5'):'#eef2fb'}">${v}</b></div>`).join('');
   const byCat={};
   S.expenses.filter(e=>inMonth(e.ts,0)).forEach(e=>{ byCat[e.cat]=(byCat[e.cat]||0)+e.amount; });
